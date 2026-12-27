@@ -3,6 +3,31 @@
 An AI-powered conversational food ordering platform built using FastAPI,
 React, Groq AI and the Model Context Protocol (MCP).
 
+## Live Deployment
+
+- Application: https://twiggygenie-spandanas28.vercel.app
+- API documentation: https://twiggygenie-spandanas28.vercel.app/docs
+- Health check: https://twiggygenie-spandanas28.vercel.app/health
+- Remote MCP: https://twiggygenie-spandanas28.vercel.app/mcp
+
+Hosted on Vercel Hobby with Neon PostgreSQL.
+
+Select **Try demo** to access the application without registration.
+
+### Production Verification
+
+Verified on December 27, 2026:
+
+- All 8 mandatory MCP tools discovered remotely.
+- All 16 MCP workflow tests passed remotely.
+- Dietary, allergen and budget enforcement tests passed.
+- Order preview, confirmation, tracking and cancellation passed.
+- User isolation and confirmation replay protection passed.
+- Frontend and backend health checks passed.
+- All 120 restaurants and 3,000 dishes loaded.
+
+The AI intent evaluation is reported separately from deterministic MCP tests.
+
 ## Overview
 
 Twiggy Genie helps users discover restaurants, find suitable dishes,
@@ -44,7 +69,7 @@ delivery is initiated.
 | Database         | SQLite / PostgreSQL     |
 | ORM              | SQLAlchemy              |
 | Authentication   | JWT, Argon2             |
-| Deployment       | Docker                  |
+| Deployment       | Vercel, Neon, Docker    |
 | Testing          | Python, HTTPX, Pytest   |
 
 ## Dataset
