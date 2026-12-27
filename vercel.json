@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "main.py": {
+      "maxDuration": 120,
+      "includeFiles": "{data/twiggy_genie_v1/**,frontend/dist/**}"
+    }
+  }
+}
