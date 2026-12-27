@@ -64,7 +64,7 @@ delivery is initiated.
 | Frontend         | React, TypeScript, Vite |
 | Backend          | Python, FastAPI         |
 | AI provider      | Groq                    |
-| Language model   | openai/gpt-oss-20b      |
+| Language model   | GPT-OSS 20B / 120B      |
 | Tool integration | Model Context Protocol  |
 | Database         | SQLite / PostgreSQL     |
 | ORM              | SQLAlchemy              |
@@ -260,6 +260,35 @@ Detailed results:
 
 Zero recorded constraint violations does not imply that all possible
 violations have been ruled out.
+
+
+## Production AI Evaluation
+
+| Metric | GPT-OSS 20B | GPT-OSS 120B |
+|---|---:|---:|
+| Official intents evaluated | 25 | 3 |
+| Passed | 6 | 2 |
+| Failed | 0 | 0 |
+| Manual review required | 3 | 1 |
+| Execution errors | 16 | 0 |
+| Automated success rate | 24% | 66.67% |
+| Recorded constraint violations | 0 | 0 |
+| Average tool calls | 1.0 | 6.0 |
+| Average latency (ms) | 15289.52 | 33582.0 |
+| Estimated cost (USD) | 0.001664 | 0.001845 |
+
+Detailed evaluation evidence:
+
+- [Public 25-intent evaluation](tests/eval_public.json)
+- [GPT-OSS 120B smoke evaluation](tests/eval_120b_smoke.json)
+
+Vercel runtime logs confirmed upstream Groq HTTP 429 rate limiting.
+Production was switched to openai/gpt-oss-120b, and a subsequent
+three-intent smoke test completed without execution errors.
+
+The smoke test is not a replacement for the full evaluation.
+Zero recorded violations does not establish complete safety.
+Free-tier AI availability remains subject to provider quotas.
 
 ## Deployment
 
