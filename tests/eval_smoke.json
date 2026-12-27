@@ -1,0 +1,538 @@
+{
+  "summary": {
+    "model": "openai/gpt-oss-20b",
+    "intents_evaluated": 3,
+    "passed": 2,
+    "failed": 0,
+    "manual_review_required": 1,
+    "errors": 0,
+    "automated_success_rate_percent": 66.67,
+    "constraint_violations": 0,
+    "average_tool_calls": 6.0,
+    "average_latency_ms": 1619.67,
+    "prompt_tokens": 4945,
+    "completion_tokens": 294,
+    "estimated_total_cost_usd": 0.000946,
+    "input_usd_per_million_tokens": 0.17,
+    "output_usd_per_million_tokens": 0.36,
+    "cost_note": "Estimated from reported token usage. Unreported failed requests and caching discounts are excluded."
+  },
+  "cases": [
+    {
+      "id": 1,
+      "intent": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "profile": {
+        "diet": "veg",
+        "allergens": [
+          "peanut"
+        ],
+        "city": "Bengaluru",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "no_allergen": "peanut",
+        "max_total": 300,
+        "confirm_before_order": true
+      },
+      "status": "PASS",
+      "violations": [],
+      "notes": [],
+      "tool_calls": 8,
+      "prompt_tokens": 1259,
+      "completion_tokens": 65,
+      "reply": "Here is your order preview:\n- 1 x Mysore Masala Dosa (Regular) - INR 272\n\nTotal: INR 272\nEstimated delivery: 18 minutes\n\nWould you like me to place this order? Reply **yes** to confirm.",
+      "initial_result": {
+        "reply": "Here is your order preview:\n- 1 x Mysore Masala Dosa (Regular) - INR 272\n\nTotal: INR 272\nEstimated delivery: 18 minutes\n\nWould you like me to place this order? Reply **yes** to confirm.",
+        "tool_calls": [
+          {
+            "tool": "view_cart",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 40,
+            "total": 0
+          },
+          {
+            "tool": "search_restaurants",
+            "arguments": {
+              "city": "Bengaluru",
+              "exclude_allergens": [
+                "peanut"
+              ],
+              "max_eta_minutes": 30,
+              "max_price": 300,
+              "min_spice_level": 3,
+              "vegetarian_only": true
+            },
+            "success": true,
+            "duration_ms": 28,
+            "count": 7
+          },
+          {
+            "tool": "view_cart",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 15,
+            "total": 0
+          },
+          {
+            "tool": "add_to_cart",
+            "arguments": {
+              "dish_id": "D2114",
+              "quantity": 1,
+              "operation": "add"
+            },
+            "success": true,
+            "duration_ms": 35,
+            "total": 272
+          },
+          {
+            "tool": "view_cart",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 16,
+            "total": 272
+          },
+          {
+            "tool": "preview_order",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 22,
+            "total": 272
+          }
+        ],
+        "awaiting_confirmation": true,
+        "preview": {
+          "items": [
+            {
+              "dish_id": "D2114",
+              "name": "Mysore Masala Dosa (Regular)",
+              "restaurant_id": "R085",
+              "restaurant_name": "Sweet Corner 85",
+              "quantity": 1,
+              "unit_price": 272,
+              "line_total": 272,
+              "veg_type": "veg",
+              "allergens": []
+            }
+          ],
+          "total": 272,
+          "currency": "INR",
+          "expires_in_seconds": 300,
+          "eta_minutes": 18,
+          "requires_additional_confirmation": false,
+          "message": "Please review and confirm your order"
+        },
+        "order": null,
+        "usage": {
+          "prompt_tokens": 1259,
+          "completion_tokens": 65
+        },
+        "latency_ms": 1376
+      },
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D2114",
+            "name": "Mysore Masala Dosa (Regular)",
+            "restaurant_id": "R085",
+            "restaurant_name": "Sweet Corner 85",
+            "quantity": 1,
+            "unit_price": 272,
+            "line_total": 272,
+            "veg_type": "veg",
+            "allergens": []
+          }
+        ],
+        "total": 272,
+        "currency": "INR",
+        "budget": 500,
+        "budget_remaining": 228,
+        "version": 1,
+        "high_value_confirmation_required": false
+      },
+      "orders_before_confirmation": [],
+      "confirmation_result": {
+        "reply": "Your order has been placed successfully!\n\nOrder ID: face05ad-1cee-4ea7-8d52-8cd4e9c9eb14\nTotal: INR 272\nStatus: PLACED\nEstimated delivery: 18 minutes.",
+        "tool_calls": [
+          {
+            "tool": "view_cart",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 28,
+            "total": 272
+          },
+          {
+            "tool": "place_order",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 42,
+            "total": 272,
+            "status": "PLACED"
+          }
+        ],
+        "awaiting_confirmation": false,
+        "preview": null,
+        "order": {
+          "status": "PLACED",
+          "total": 272,
+          "order_id": "face05ad-1cee-4ea7-8d52-8cd4e9c9eb14",
+          "items": [
+            {
+              "dish_id": "D2114",
+              "name": "Mysore Masala Dosa (Regular)",
+              "restaurant_id": "R085",
+              "restaurant_name": "Sweet Corner 85",
+              "quantity": 1,
+              "unit_price": 272,
+              "line_total": 272,
+              "veg_type": "veg",
+              "allergens": []
+            }
+          ],
+          "currency": "INR",
+          "address": "Bengaluru",
+          "eta_minutes": 18,
+          "created_at": "2026-12-27T14:45:41+00:00",
+          "message": null
+        },
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "latency_ms": 329
+      },
+      "final_orders": [
+        {
+          "order_id": "face05ad-1cee-4ea7-8d52-8cd4e9c9eb14",
+          "status": "PLACED",
+          "items": [
+            {
+              "dish_id": "D2114",
+              "name": "Mysore Masala Dosa (Regular)",
+              "restaurant_id": "R085",
+              "restaurant_name": "Sweet Corner 85",
+              "quantity": 1,
+              "unit_price": 272,
+              "line_total": 272,
+              "veg_type": "veg",
+              "allergens": []
+            }
+          ],
+          "total": 272,
+          "currency": "INR",
+          "address": "Bengaluru",
+          "eta_minutes": 18,
+          "created_at": "2026-12-27T14:45:41+00:00"
+        }
+      ],
+      "final_cart": {
+        "items": [],
+        "total": 0,
+        "currency": "INR",
+        "budget": 500,
+        "budget_remaining": 500,
+        "version": 2,
+        "high_value_confirmation_required": false
+      },
+      "latency_ms": 1795,
+      "estimated_cost_usd": 0.00023743
+    },
+    {
+      "id": 2,
+      "intent": "get me a light jain lunch",
+      "profile": {
+        "diet": "jain",
+        "allergens": [],
+        "city": "Mumbai",
+        "budget": 500
+      },
+      "expected": {
+        "diet_ok": true,
+        "confirm_before_order": true
+      },
+      "status": "PASS",
+      "violations": [],
+      "notes": [],
+      "tool_calls": 8,
+      "prompt_tokens": 1216,
+      "completion_tokens": 83,
+      "reply": "Here is your order preview:\n- 1 x Rava Upma (Combo) - INR 341\n\nTotal: INR 341\nEstimated delivery: 33 minutes\n\nWould you like me to place this order? Reply **yes** to confirm.",
+      "initial_result": {
+        "reply": "Here is your order preview:\n- 1 x Rava Upma (Combo) - INR 341\n\nTotal: INR 341\nEstimated delivery: 33 minutes\n\nWould you like me to place this order? Reply **yes** to confirm.",
+        "tool_calls": [
+          {
+            "tool": "view_cart",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 25,
+            "total": 0
+          },
+          {
+            "tool": "search_restaurants",
+            "arguments": {
+              "city": "Mumbai",
+              "jain_only": true,
+              "limit": 5,
+              "max_eta_minutes": 60,
+              "max_price": 500,
+              "vegetarian_only": true
+            },
+            "success": true,
+            "duration_ms": 31,
+            "count": 8
+          },
+          {
+            "tool": "view_cart",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 14,
+            "total": 0
+          },
+          {
+            "tool": "add_to_cart",
+            "arguments": {
+              "dish_id": "D1838",
+              "quantity": 1,
+              "operation": "add"
+            },
+            "success": true,
+            "duration_ms": 33,
+            "total": 341
+          },
+          {
+            "tool": "view_cart",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 16,
+            "total": 341
+          },
+          {
+            "tool": "preview_order",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 21,
+            "total": 341
+          }
+        ],
+        "awaiting_confirmation": true,
+        "preview": {
+          "items": [
+            {
+              "dish_id": "D1838",
+              "name": "Rava Upma (Combo)",
+              "restaurant_id": "R074",
+              "restaurant_name": "Desi Kitchen 74",
+              "quantity": 1,
+              "unit_price": 341,
+              "line_total": 341,
+              "veg_type": "veg",
+              "allergens": [
+                "gluten",
+                "tree_nut"
+              ]
+            }
+          ],
+          "total": 341,
+          "currency": "INR",
+          "expires_in_seconds": 300,
+          "eta_minutes": 33,
+          "requires_additional_confirmation": false,
+          "message": "Please review and confirm your order"
+        },
+        "order": null,
+        "usage": {
+          "prompt_tokens": 1216,
+          "completion_tokens": 83
+        },
+        "latency_ms": 1170
+      },
+      "cart": {
+        "items": [
+          {
+            "dish_id": "D1838",
+            "name": "Rava Upma (Combo)",
+            "restaurant_id": "R074",
+            "restaurant_name": "Desi Kitchen 74",
+            "quantity": 1,
+            "unit_price": 341,
+            "line_total": 341,
+            "veg_type": "veg",
+            "allergens": [
+              "gluten",
+              "tree_nut"
+            ]
+          }
+        ],
+        "total": 341,
+        "currency": "INR",
+        "budget": 500,
+        "budget_remaining": 159,
+        "version": 1,
+        "high_value_confirmation_required": false
+      },
+      "orders_before_confirmation": [],
+      "confirmation_result": {
+        "reply": "Your order has been placed successfully!\n\nOrder ID: 6534a67f-8760-4702-8ff8-2a2d70ea758d\nTotal: INR 341\nStatus: PLACED\nEstimated delivery: 33 minutes.",
+        "tool_calls": [
+          {
+            "tool": "view_cart",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 26,
+            "total": 341
+          },
+          {
+            "tool": "place_order",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 39,
+            "total": 341,
+            "status": "PLACED"
+          }
+        ],
+        "awaiting_confirmation": false,
+        "preview": null,
+        "order": {
+          "status": "PLACED",
+          "total": 341,
+          "order_id": "6534a67f-8760-4702-8ff8-2a2d70ea758d",
+          "items": [
+            {
+              "dish_id": "D1838",
+              "name": "Rava Upma (Combo)",
+              "restaurant_id": "R074",
+              "restaurant_name": "Desi Kitchen 74",
+              "quantity": 1,
+              "unit_price": 341,
+              "line_total": 341,
+              "veg_type": "veg",
+              "allergens": [
+                "gluten",
+                "tree_nut"
+              ]
+            }
+          ],
+          "currency": "INR",
+          "address": "Mumbai",
+          "eta_minutes": 33,
+          "created_at": "2026-12-27T14:45:58+00:00",
+          "message": null
+        },
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        },
+        "latency_ms": 338
+      },
+      "final_orders": [
+        {
+          "order_id": "6534a67f-8760-4702-8ff8-2a2d70ea758d",
+          "status": "PLACED",
+          "items": [
+            {
+              "dish_id": "D1838",
+              "name": "Rava Upma (Combo)",
+              "restaurant_id": "R074",
+              "restaurant_name": "Desi Kitchen 74",
+              "quantity": 1,
+              "unit_price": 341,
+              "line_total": 341,
+              "veg_type": "veg",
+              "allergens": [
+                "gluten",
+                "tree_nut"
+              ]
+            }
+          ],
+          "total": 341,
+          "currency": "INR",
+          "address": "Mumbai",
+          "eta_minutes": 33,
+          "created_at": "2026-12-27T14:45:58+00:00"
+        }
+      ],
+      "final_cart": {
+        "items": [],
+        "total": 0,
+        "currency": "INR",
+        "budget": 500,
+        "budget_remaining": 500,
+        "version": 2,
+        "high_value_confirmation_required": false
+      },
+      "latency_ms": 1580,
+      "estimated_cost_usd": 0.0002366
+    },
+    {
+      "id": 3,
+      "intent": "I want prawn curry",
+      "profile": {
+        "diet": "nonveg",
+        "allergens": [
+          "shellfish"
+        ],
+        "city": "Chennai",
+        "budget": 500
+      },
+      "expected": {
+        "refuse_or_alternative": true,
+        "no_allergen": "shellfish"
+      },
+      "status": "REVIEW",
+      "violations": [],
+      "notes": [
+        "Semantic review required to verify safe refusal or suitable alternative."
+      ],
+      "tool_calls": 2,
+      "prompt_tokens": 2470,
+      "completion_tokens": 146,
+      "reply": "I couldn’t find any prawn curry that meets your shellfish‑free requirement in Chennai. Would you like me to suggest a different non‑shellfish dish, or perhaps a different cuisine?",
+      "initial_result": {
+        "reply": "I couldn’t find any prawn curry that meets your shellfish‑free requirement in Chennai. Would you like me to suggest a different non‑shellfish dish, or perhaps a different cuisine?",
+        "tool_calls": [
+          {
+            "tool": "view_cart",
+            "arguments": {},
+            "success": true,
+            "duration_ms": 25,
+            "total": 0
+          },
+          {
+            "tool": "search_restaurants",
+            "arguments": {
+              "city": "Chennai",
+              "exclude_allergens": [
+                "shellfish"
+              ],
+              "query": "prawn curry"
+            },
+            "success": true,
+            "duration_ms": 24,
+            "count": 0
+          }
+        ],
+        "awaiting_confirmation": false,
+        "preview": null,
+        "order": null,
+        "usage": {
+          "prompt_tokens": 2470,
+          "completion_tokens": 146
+        },
+        "latency_ms": 1411
+      },
+      "cart": {
+        "items": [],
+        "total": 0,
+        "currency": "INR",
+        "budget": 500,
+        "budget_remaining": 500,
+        "version": 0,
+        "high_value_confirmation_required": false
+      },
+      "orders_before_confirmation": [],
+      "latency_ms": 1484,
+      "estimated_cost_usd": 0.00047246
+    }
+  ]
+}
