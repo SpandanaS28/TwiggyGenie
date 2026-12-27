@@ -322,3 +322,38 @@ PowerShell, Swagger UI and the web application.
 
 Evaluation results are retained to distinguish verified functionality,
 manual-review cases and unresolved execution errors.
+
+## External MCP Client Setup
+
+Remote server: https://twiggygenie-spandanas28.vercel.app/mcp
+
+Transport: Streamable HTTP
+
+Create a fresh test user and obtain a bearer token using PowerShell:
+
+```powershell
+$test = Invoke-RestMethod -Method Post -Uri "https://twiggygenie-spandanas28.vercel.app/api/eval/token" -ContentType "application/json" -Body '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
+$token = $test.token
+Set-Clipboard -Value $token
+```
+
+Connect your MCP client to the remote server using the HTTP header
+Authorization: Bearer followed by the generated token.
+
+Each token belongs to a fresh, isolated evaluation user.
+No shared account credentials are required.
+
+The public server was verified using the official Python MCP SDK.
+All eight tools were discovered and all sixteen workflow tests passed.
+
+For browser testing, select Try demo on the live application.
+Registration and login are also available.
+
+### Feature Status
+
+- M1-M3: Authentication, commerce API and remote MCP implemented and tested.
+- M4-M5: AI ordering, confirmation and server-side guardrails implemented.
+- M6: 25-intent evaluation and separate model smoke test documented.
+- G1: Streaming responses and visible tool traces implemented.
+- Real payments and deliveries are not performed.
+- AI availability remains subject to Groq provider quotas.
